@@ -4971,7 +4971,10 @@
       ]
     },
     {
-      "id": "p231", "field": "database", "service": "Aurora・RDS", "date": "2026-11-01",
+      "id": "p231",
+      "field": "database",
+      "service": "Aurora・RDS",
+      "date": "2026-11-01",
       "title": "読めない急なピーク ＋ 書き込みが多い Aurora は Serverless v2。Lambda と Fargate は Compute Savings Plans",
       "power": "お客さんの数に合わせて店員が自動で増える店（Serverless v2）。ヒマなときは少人数で安く",
       "summary": "予測できない急なトラフィック ＋ 書き込みが多い ＋ 費用対効果 → Aurora Serverless v2（ACU が自動で増減、使った分だけ課金）＋ Lambda・Fargate に Compute Savings Plans。リードレプリカは書き込みに効かない、マルチマスターは提供終了、Global Database は大げさ、RI は変動に不向き。",
@@ -4980,10 +4983,20 @@
         "リードレプリカは読み取りしか増やせないので、書き込みが多い負荷には効きません。リザーブドインスタンスは、使い方が安定しているときに安くなる仕組みで、変動が激しいなら向きません。",
         "Aurora のマルチマスター（ライターが複数）は MySQL だけの機能で、すでに提供終了しています。PostgreSQL では使えません。",
         "Aurora Global Database は複数リージョン用で、1つのリージョンの負荷の増減には大げさです。",
-        "Lambda と Fargate の割引は Compute Savings Plans です（EC2 Instance Savings Plans は EC2 だけ）。"
+        "Lambda と Fargate の割引は Compute Savings Plans です（EC2 Instance Savings Plans は EC2 だけ）。",
+        "2-40（1周目○ → 2周目○ → 3周目○ 3連続正解）：書き込みが多く、長い低利用と突然のスパイクがある Aurora PostgreSQL → Aurora Serverless v2（ACU が自動で増減）＋ Lambda と Fargate には Compute Savings Plans。✕：リードレプリカ＋EC2 Instance SP＋RI（読み取りしか増えない。EC2 Instance SP は Lambda・Fargate に効かない）、マルチマスター（PostgreSQL では使えない。MySQL 5.6 だけで、今は提供終了）、Global Database＋RI（別リージョンの読み取り用で過剰。RI は変動に合わない）。"
       ],
-      "cards": ["db02", "db01", "xf06"],
-      "tags": ["Aurora Serverless v2", "Compute Savings Plans", "コスト最適化", "スケーリング"]
+      "cards": [
+        "db02",
+        "db01",
+        "xf06"
+      ],
+      "tags": [
+        "Aurora Serverless v2",
+        "Compute Savings Plans",
+        "コスト最適化",
+        "スケーリング"
+      ]
     },
     {
       "id": "p232", "field": "compute", "service": "コンテナ（ECS・EKS）", "date": "2026-11-02",
