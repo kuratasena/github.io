@@ -4899,7 +4899,10 @@
       ]
     },
     {
-      "id": "p229", "field": "migration", "service": "リフト＆シフト", "date": "2026-11-01",
+      "id": "p229",
+      "field": "migration",
+      "service": "リフト＆シフト",
+      "date": "2026-11-01",
       "title": "アプリサーバーは MGN、DB は DMS。どちらも継続レプリケーションで同期させて、最後に一瞬で切り替える",
       "power": "家具（サーバー）は引っ越しトラック（MGN）、金庫の中身（DB）は専門の運び屋（DMS）",
       "summary": "アプリサーバーと PostgreSQL をダウンタイム最小で移行 ＋ 太い Direct Connect がある → アプリサーバーの VM は MGN（継続レプリケーション）、DB は DMS で Aurora PostgreSQL へ（フルロード ＋ CDC）。VM Import/Export や Snowball は移行中の変更を反映できない。",
@@ -4908,10 +4911,23 @@
         "MGN でも DB サーバーの VM を丸ごと移すことはできますが、DB を Aurora などのマネージド DB に移す・データの整合性を保ったまま同期するなら DMS が向いています。",
         "VM Import/Export は VM を書き出して取り込む手作業の1回きりの移行で、書き出し中の変更が反映されないので、ダウンタイムが大きくなります（「差分だけ転送」もできません）。",
         "Snowball は運んでいる間（数日〜数週間）の変更を反映できないので、「最小のダウンタイム」には向きません。回線が太いなら、まず「データ量 ÷ 回線の速さ」を計算します。750TB を 20Gbps で送ると約3.5日で、継続レプリケーションなら十分に間に合います。",
-        "AWS Server Migration Service（SMS）は提供終了していて、後継が MGN です。"
+        "AWS Server Migration Service（SMS）は提供終了していて、後継が MGN です。",
+        "2-38（1周目✕ → 2周目 B・E で✕ → 3周目 D・E で○ 撃破）：アプリサーバー VM は MGN、PostgreSQL は DMS でどちらも継続レプリケーション。750 TB でも 20 Gbps の Direct Connect が空いているので、ネットワークで送れる（750 TB ÷ 20 Gbps ≒ 3〜4日）。✕：DB サーバーを MGN（できるが、DB はマネージドの RDS／Aurora に移して DMS で同期する方がよい）、VM Import/Export（手動で、継続レプリケーションがない）、Snowball Edge（送っている間に差分がたまる。回線が空いているなら不要）。"
       ],
-      "cards": ["mi02", "mi03", "xg04", "xg05", "mi07"],
-      "tags": ["MGN", "DMS", "継続レプリケーション", "VM Import/Export", "Snowball"]
+      "cards": [
+        "mi02",
+        "mi03",
+        "xg04",
+        "xg05",
+        "mi07"
+      ],
+      "tags": [
+        "MGN",
+        "DMS",
+        "継続レプリケーション",
+        "VM Import/Export",
+        "Snowball"
+      ]
     },
     {
       "id": "p230",
