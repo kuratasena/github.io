@@ -4869,7 +4869,10 @@
       ]
     },
     {
-      "id": "p228", "field": "analytics", "service": "ログ調査", "date": "2026-11-01",
+      "id": "p228",
+      "field": "analytics",
+      "service": "ログ調査",
+      "date": "2026-11-01",
       "title": "複数アカウントの CloudWatch Logs を中央に集めるなら、サブスクリプションフィルター → 送信先（Destination）→ Kinesis",
       "power": "各支店のログの蛇口（サブスクリプションフィルター）を、本部の受け口（Destination）につないで、本部の川（Kinesis）に流す",
       "summary": "多数のアカウントの CloudWatch Logs を中央の監査アカウントに集約 ＋ リージョン内に留める ＋ 自動スケール → 中央アカウントに Kinesis Data Streams と CloudWatch Logs の送信先（IAM ロール付き）、各アカウントのロググループにサブスクリプションフィルター、中央の Lambda で正規化して SIEM へ。サブスクリプションフィルターは SQS に送れない。",
@@ -4878,10 +4881,22 @@
         "設定は3段階です。① 中央アカウントに Kinesis Data Streams を作る ② 中央アカウントに、CloudWatch Logs が Kinesis に書き込める IAM ロールと「送信先（Destination）」を作る（アクセスポリシーでメンバーアカウントを許可）③ 各メンバーアカウントのロググループに、その送信先へ送るサブスクリプションフィルターを付ける。",
         "サブスクリプションフィルターの送り先は、Kinesis Data Streams・Data Firehose・Lambda・OpenSearch Service です。SQS には直接送れません。",
         "送信先はロググループと同じリージョンに作る必要があります。だから「ログはリージョンの外に出さない」要件とも合い、リージョンごとに中央アカウントのストリームを用意します。",
-        "正規化や SIEM への送信は、中央アカウントの Lambda で Kinesis から読み出してまとめて行います。メンバーアカウントごとに Lambda を置くと、管理がバラバラになります。"
+        "正規化や SIEM への送信は、中央アカウントの Lambda で Kinesis から読み出してまとめて行います。メンバーアカウントごとに Lambda を置くと、管理がバラバラになります。",
+        "2-37（1周目○ → 2周目○ → 3周目 B・D・E で✕／正解 A・C・E）：Lambda（E）は取れたが、受け皿に SQS（B・D）を選んでしまった。CloudWatch Logs のサブスクリプションフィルターの送り先は Kinesis Data Streams・Firehose・Lambda・OpenSearch だけで、SQS には直接送れない（できない）。しかも別アカウントに送るときは「送信先（Destination）」が必要で、使えるのは Kinesis Data Streams か Firehose。「大量のログ」「変動する負荷」「ストリーミング」→ Kinesis Data Streams。A（受け皿の Kinesis）＋C（Destination ＋ サブスクリプションフィルター）＋E（中央の Lambda で正規化して SIEM へ）の3点セット。"
       ],
-      "cards": ["mg04", "xm21", "a06", "xa05"],
-      "tags": ["CloudWatch Logs", "サブスクリプションフィルター", "Kinesis Data Streams", "クロスアカウント", "SIEM"]
+      "cards": [
+        "mg04",
+        "xm21",
+        "a06",
+        "xa05"
+      ],
+      "tags": [
+        "CloudWatch Logs",
+        "サブスクリプションフィルター",
+        "Kinesis Data Streams",
+        "クロスアカウント",
+        "SIEM"
+      ]
     },
     {
       "id": "p229", "field": "migration", "service": "リフト＆シフト", "date": "2026-11-01",
