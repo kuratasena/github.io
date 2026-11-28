@@ -4999,7 +4999,10 @@
       ]
     },
     {
-      "id": "p232", "field": "compute", "service": "コンテナ（ECS・EKS）", "date": "2026-11-02",
+      "id": "p232",
+      "field": "compute",
+      "service": "コンテナ（ECS・EKS）",
+      "date": "2026-11-02",
       "title": "EC2 の Web アプリを「信頼性とスケーラビリティ」で作り直すなら、ECS on Fargate ＋ Application Auto Scaling ＋ EFS ＋ Aurora（リーダー追加）",
       "power": "店員（タスク）は混んだら自動で増やす、資料棚（EFS）はみんなで1つ、帳簿の閲覧係（リーダー）を増やす",
       "summary": "ALB ＋ EC2 ＋ 各 EC2 の EBS ＋ EC2 上の DB を作り直す定番 → アプリは ECS on Fargate ＋ Application Auto Scaling（タスク数を自動で増減）、静的コンテンツは EFS を全タスクで共有（同期が不要に）、読み取りが追いつかない DB は Aurora PostgreSQL Serverless v2 ＋ リーダー追加。",
@@ -5007,10 +5010,28 @@
         "問題のサインは3つです。① アクセスが季節や時間帯で大きく増減する ② 静的コンテンツを各サーバーの EBS に毎回同期している ③ DB が読み取りのピークに耐えられない。この3つを1つずつ直した選択肢が正解です。",
         "① アプリは ECS on Fargate にして、Application Auto Scaling でタスク数を負荷に合わせて増減させます。サーバーの管理がいらず、ECS サービスは ALB のターゲットにそのまま登録できます。",
         "② 静的コンテンツは EFS に置いて、すべてのタスクからマウントします。置き場が1つなので、更新は1回で済み、同期の手間がなくなります。EBS は基本的に1台専用のディスクで、同じ AZ の中でしか使えません（Fargate のタスクにも EBS をつけられますが、1タスクに1つずつで、共有はできません）。",
-        "③ 読み取りが多い DB は Aurora PostgreSQL Serverless v2 に移し、リーダー（読み取り用のインスタンス）を追加して読み取りを分けます。Serverless v2 は負荷に合わせて容量（ACU）が自動で増減します。"
+        "③ 読み取りが多い DB は Aurora PostgreSQL Serverless v2 に移し、リーダー（読み取り用のインスタンス）を追加して読み取りを分けます。Serverless v2 は負荷に合わせて容量（ACU）が自動で増減します。",
+        "2-41（1周目✕ → 2周目 C で✕ → 3周目○ 撃破）：読み取りが多くてピークに DB が追いつかない＋静的コンテンツを各 EBS に同期している → ECS on Fargate ＋ Application Auto Scaling ＋ EFS（全コンテナで共有）＋ Aurora PostgreSQL Serverless v2 ＋ リーダー追加。C は「単一の EBS を ECS クラスターにマウント」（共有には向かない）と「RDS Multi-AZ」（スタンバイは読み取りに使えないので読み取り負荷は減らない）の2か所がダメ。✕：Lambda から EBS を読む（Lambda は EBS をマウントできない）、Step Functions を ALB のターゲット（ワークフロー用でアプリサーバーにならない）。"
       ],
-      "cards": ["ct02", "co07", "xp15", "xp07", "st04", "st02", "db02", "xd04", "xn07"],
-      "tags": ["ECS", "Fargate", "Application Auto Scaling", "EFS", "Aurora Serverless v2", "リーダー"]
+      "cards": [
+        "ct02",
+        "co07",
+        "xp15",
+        "xp07",
+        "st04",
+        "st02",
+        "db02",
+        "xd04",
+        "xn07"
+      ],
+      "tags": [
+        "ECS",
+        "Fargate",
+        "Application Auto Scaling",
+        "EFS",
+        "Aurora Serverless v2",
+        "リーダー"
+      ]
     },
     {
       "id": "p233",
