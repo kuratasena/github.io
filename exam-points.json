@@ -5078,7 +5078,10 @@
       "tags": ["解き方", "ALB", "Step Functions", "Lambda", "EBS", "EFS"]
     },
     {
-      "id": "p235", "field": "network", "service": "API Gateway", "date": "2026-11-02",
+      "id": "p235",
+      "field": "network",
+      "service": "API Gateway",
+      "date": "2026-11-02",
       "title": "「AWS のユーザー・ロールだけに API を使わせたい」なら、API Gateway の認可を AWS_IAM にして、execute-api:Invoke を付与、リクエストは SigV4 で署名",
       "power": "IAM の社員証（execute-api:Invoke）を持ってる人だけ、署名（SigV4）つきで入館できる",
       "summary": "API へのアクセスを IAM ユーザー・ロールに限定 → メソッドの認可を AWS_IAM ＋ IAM ポリシーで execute-api:Invoke を許可 ＋ クライアントは SigV4 で署名。CORS は認証ではない、Lambda オーソライザーは自作で手間が増える、クライアント証明書は API Gateway → バックエンドの確認用。",
@@ -5086,10 +5089,23 @@
         "「AWS のユーザーやロールだけ」と言われたら、AWS_IAM 認可が一番素直です。IAM ポリシーで execute-api:Invoke を許可した人だけが呼び出せ、クライアントは SigV4（AWS の署名方式）でリクエストに署名します。チェックは API Gateway が自動でやってくれます。",
         "CORS は「どのサイトのブラウザから呼んでよいか」を伝えるヘッダーの設定で、認証ではありません。ブラウザ以外からは普通に呼べてしまいます。",
         "Lambda オーソライザー（カスタムオーソライザー）は、独自のトークンや外部の認証を使うときのものです。IAM で済むのに自作すると、手間とリスクが増えます。",
-        "API Gateway のクライアント証明書は、バックエンドが「このリクエストは API Gateway から来た」と確かめるためのものです。利用者に配って認証に使うものではありません。"
+        "API Gateway のクライアント証明書は、バックエンドが「このリクエストは API Gateway から来た」と確かめるためのものです。利用者に配って認証に使うものではありません。",
+        "2-42（1周目○ → 2周目 C で✕ → 3周目○ 取り返した）：「AWS のユーザー・ロールだけ」→ API Gateway の認可を AWS_IAM ＋ execute-api:Invoke ＋ SigV4 署名、「レイテンシー分析・サービスマップ・エンドツーエンド追跡」→ X-Ray（p236）。✕：Lambda オーソライザーで API キーとシークレットを IAM に照合（組み込みの AWS_IAM があるのに手作りで手間が多い）、CORS（ブラウザの別ドメインからの呼び出し許可で、認証ではない）、クライアント証明書（API Gateway からバックエンドへの通信を証明するもの。配るのも大変）。CloudWatch だけではサービスマップは作れない。"
       ],
-      "cards": ["fr02", "sc11", "xs28", "xs29", "xn38"],
-      "tags": ["API Gateway", "AWS_IAM", "SigV4", "execute-api:Invoke", "CORS"]
+      "cards": [
+        "fr02",
+        "sc11",
+        "xs28",
+        "xs29",
+        "xn38"
+      ],
+      "tags": [
+        "API Gateway",
+        "AWS_IAM",
+        "SigV4",
+        "execute-api:Invoke",
+        "CORS"
+      ]
     },
     {
       "id": "p236", "field": "analytics", "service": "X-Ray（トレース）", "date": "2026-11-02",
