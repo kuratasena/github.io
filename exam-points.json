@@ -8962,6 +8962,33 @@
         "コスト最適化",
         "AWS Budgets"
       ]
+    },
+    {
+      "id": "p369",
+      "field": "ml",
+      "service": "Bedrock AgentCore",
+      "date": "2026-11-29",
+      "title": "AI エージェントに「本人の権限だけで」外部サービスを操作させるなら AgentCore Identity の 3-legged OAuth ＋ トークンボールト、社内 API は AgentCore Gateway のインバウンド認可＋アウトバウンド認証",
+      "power": "合鍵（管理者トークン）を渡すな、本人のハンコ（3LO）をもらえ",
+      "summary": "エージェントが利用者の代わりに Salesforce などを操作するとき、管理者や統合ユーザーの共通トークンを使うと本人の権限を超えてしまう。利用者本人が同意画面で許可する 3-legged OAuth でトークンを発行し、AgentCore Identity のトークンボールトに保管して実行時だけ取り出す。社内 API は AgentCore Gateway で、入口（インバウンド）は Cognito の JWT で本人を確認、出口（アウトバウンド）は本人の OAuth トークンを付けて呼ぶ。",
+      "body": [
+        "3-legged OAuth（3LO）は「利用者・アプリ・認可サーバー」の3者で行う認可。利用者が外部サービスの同意画面で直接許可するので、アプリ（エージェント）はパスワードを知らずに、利用者本人の権限と同意した範囲だけのトークンを受け取れる。",
+        "AgentCore Identity：エージェントの認証情報を管理する。アウトバウンド認可で OAuth の認証情報プロバイダーを登録し、取得したトークンはトークンボールトに保存。エージェントは実行時に必要なときだけ取り出すので、プロンプトや会話ログにトークンが出てこない。",
+        "AgentCore Gateway：既存の API を MCP のツールとしてエージェントに公開する。インバウンド認可（エージェント → ゲートウェイ）は Cognito などの JWT を検証して誰からの呼び出しかを確認。アウトバウンド認証（ゲートウェイ → API）は本人の OAuth トークンや API キーを付けて呼ぶ。",
+        "ダメなパターン：統合ユーザーや管理者のトークンを Secrets Manager や Lambda の環境変数に置いて全員分を実行（本人の権限を超える）、チャットでパスワードを入力させる（プロンプトと会話ログに残る）。",
+        "2-48（新しい問題・3周目 C・D で○）：Salesforce は AgentCore Identity の 3LO ＋ トークンボールト、社内 API は AgentCore Gateway（Cognito の JWT でインバウンド認可、本人の OAuth トークンでアウトバウンド認証）。なお Bedrock Agents Classic は 2026年7月30日に新規顧客への提供を停止。"
+      ],
+      "cards": [
+        "xl03"
+      ],
+      "tags": [
+        "Bedrock",
+        "AgentCore",
+        "OAuth",
+        "3LO",
+        "Cognito",
+        "MCP"
+      ]
     }
   ],
   "terms": [
