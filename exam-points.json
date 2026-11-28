@@ -9022,6 +9022,31 @@
         "Cognito",
         "MCP"
       ]
+    },
+    {
+      "id": "p370",
+      "field": "compute",
+      "service": "ECS",
+      "date": "2026-11-29",
+      "title": "App Mesh の移行先は ECS Service Connect。名前で接続・再試行・メトリクスを、サイドカーの管理なしで",
+      "power": "通訳（Envoy）を自分で雇うな、ECS が付けてくれる（Service Connect）",
+      "summary": "ECS のマイクロサービス同士の通信を、サービス名での接続・再試行・トラフィックのメトリクス付きで、プロキシの構成やバージョン管理なしで実現したいなら ECS Service Connect。AWS Cloud Map の名前空間とポート名を ECS サービスに設定すると、ECS がプロキシを各タスクに自動で入れて管理してくれる。",
+      "body": [
+        "サービスメッシュ：たくさんのマイクロサービス同士の通信を、アプリのコードを変えずに管理する仕組み。各タスクの横に「サイドカー」というプロキシ（Envoy など）を置いて、名前での接続・再試行・メトリクス取得をプロキシに任せる。",
+        "AWS App Mesh はサポート終了（2026年9月30日）。移行先は ECS なら ECS Service Connect、EKS なら Amazon VPC Lattice など。",
+        "ECS Service Connect：ECS サービスの定義で有効にし、Cloud Map の名前空間とポート名を指定するだけ。ECS がプロキシを自動で追加・設定・更新するので、タスク定義にサイドカーを書かなくていい。同じ名前空間のサービス同士は名前で接続でき、再試行・アウトライアー検出をして、リクエスト数・エラー数・レイテンシーを CloudWatch に送る。",
+        "ダメなパターン：Envoy を残して設定を自前で配る（サイドカー管理が残る）、Cloud Map だけ＋コードで再試行とメトリクス（30以上のサービスのコード変更）、サービスごとに内部 ALB（数が多くて管理と時間課金が重い）。",
+        "2-52（新しい問題・3周目○）：App Mesh（Envoy サイドカー）からの移行で、名前での接続・再試行・メトリクスを維持し、サイドカーの構成とバージョン管理をしたくない → ECS Service Connect ＋ Cloud Map の名前空間、タスク定義から Envoy を削除。"
+      ],
+      "cards": [],
+      "tags": [
+        "ECS",
+        "Service Connect",
+        "App Mesh",
+        "Cloud Map",
+        "Envoy",
+        "サイドカー"
+      ]
     }
   ],
   "terms": [
