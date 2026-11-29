@@ -5833,7 +5833,10 @@
       ]
     },
     {
-      "id": "p261", "field": "compute", "service": "コンテナ（ECS・EKS）", "date": "2026-11-08",
+      "id": "p261",
+      "field": "compute",
+      "service": "コンテナ（ECS・EKS）",
+      "date": "2026-11-08",
       "title": "自前のコンテナ＋自前の Kafka を楽にするなら「EKS（または ECS）on Fargate ＋ MSK ＋ S3＋CloudFront」。Kafka の置き換えは Kinesis ではなく MSK",
       "power": "今の道具のマネージド版に乗り換える。Kafka → MSK、自前 Kubernetes → EKS on Fargate",
       "summary": "運用負荷を下げつつアクセス急増に備えるなら、コンテナは Fargate、Kafka は MSK、読み込みはリードレプリカ、配信は S3＋CloudFront。",
@@ -5841,10 +5844,25 @@
         "EC2 上の自前のコンテナや Kubernetes は、サーバーの管理が残ります。EKS（または ECS）on Fargate にすると、サーバーの管理が無くなり、自動スケーリングもできます。",
         "Kafka を使っているなら、置き換え先は MSK（マネージド Kafka）です。Kinesis に変えるとアプリの書き換えが必要になります。",
         "アクセスが増えたときの読み込みの負荷はリードレプリカで分けます。Multi-AZ は止まらないための仕組みで、負荷分散にはなりません。",
-        "世界中のプレイヤーにアセットを配るなら S3 ＋ CloudFront です。S3 から直接配るより速く、S3 の負荷も減ります。"
+        "世界中のプレイヤーにアセットを配るなら S3 ＋ CloudFront です。S3 から直接配るより速く、S3 の負荷も減ります。",
+        "2-67（1周目○ → 2周目○ → 3周目○ 3連続正解）：EC2 上のコンテナ＋EC2 上の Kafka＋RDS PostgreSQL、新作リリースでアクセス急増、運用を楽に → EKS on Fargate ＋ ALB で自動スケール、RDS にリードレプリカ、MSK、S3 ＋ CloudFront。✕：EC2 の ASG ＋ Kinesis（コンテナの管理が楽にならない。Kafka を Kinesis に置き換えるとアプリの作り直しになる）、EC2 上に自前の Kubernetes（ノードの管理が残る）。RDS は Multi-AZ（可用性）よりリードレプリカ（読み取りの負荷を分ける）が「アクセス急増」に効く。"
       ],
-      "cards": ["ct04", "co07", "a09", "xd18", "nw01", "st06", "xn07"],
-      "tags": ["EKS", "Fargate", "MSK", "リードレプリカ", "CloudFront"]
+      "cards": [
+        "ct04",
+        "co07",
+        "a09",
+        "xd18",
+        "nw01",
+        "st06",
+        "xn07"
+      ],
+      "tags": [
+        "EKS",
+        "Fargate",
+        "MSK",
+        "リードレプリカ",
+        "CloudFront"
+      ]
     },
     {
       "id": "p262", "field": "network", "service": "VPN", "date": "2026-11-08",
