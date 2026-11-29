@@ -9113,6 +9113,32 @@
         "Envoy",
         "サイドカー"
       ]
+    },
+    {
+      "id": "p371",
+      "field": "org",
+      "service": "Organizations・Bedrock",
+      "date": "2026-11-29",
+      "title": "Bedrock のモデルとリージョンを組織全体で縛るなら SCP（防止）＋ StackSets のサービスマネージド・自動デプロイ（承認済み構成の配備）",
+      "power": "配るのは StackSets、縛るのは SCP",
+      "summary": "承認済みのガードレールやモデル呼び出しログの設定を全アカウントに自動で配るなら、CloudFormation StackSets のサービスマネージド型アクセス許可で OU にデプロイし、自動デプロイを有効にする。承認外のモデルとリージョンの利用を、管理者でも解除できず新しいアカウントにも効く形で防ぐなら、SCP で承認済みモデルの ARN 以外への InvokeModel 系と、aws:RequestedRegion で許可リージョン以外を拒否する。",
+      "body": [
+        "StackSets のサービスマネージド型アクセス許可：Organizations と連携し、OU を指定してデプロイできる。各アカウントに実行用の IAM ロールを用意しなくていい。自動デプロイを有効にすると、OU に新しく入ったアカウントにも自動でスタックが作られる。",
+        "SCP：アカウントの管理者（ルートユーザーも）でも上書きできない権限の上限。OU に付ければ新しいアカウントにも自動で効く。Bedrock の基盤モデルは ARN で指定できるので、承認済みモデル以外への InvokeModel・InvokeModelWithResponseStream・Converse・ConverseStream を拒否し、aws:RequestedRegion で東京（ap-northeast-1）・大阪（ap-northeast-3）以外を拒否する。",
+        "ダメなパターン：Config のカスタムルールで検出して通知（呼ばれた後に気づくだけで防げない）、各アカウントの管理者が IAM ポリシーを個別に設定（管理者が変えられる・新しいアカウントに自動で付かない）、Bedrock コンソールのモデルアクセスを絞って周知（アカウントの管理者が変えられる・リージョンを縛れない）。",
+        "2-59（新しい問題・3周目 A・C で○）：配備 ＝ StackSets（サービスマネージド＋自動デプロイ）、防止 ＝ SCP（モデル ARN ＋ aws:RequestedRegion）。「管理者でも解除できない」「新しいアカウントにも自動」は SCP の決まり文句。"
+      ],
+      "cards": [
+        "xl03"
+      ],
+      "tags": [
+        "Bedrock",
+        "SCP",
+        "StackSets",
+        "ガードレール",
+        "aws:RequestedRegion",
+        "AI ガバナンス"
+      ]
     }
   ],
   "terms": [
