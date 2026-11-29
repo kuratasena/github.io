@@ -9190,6 +9190,32 @@
         "aws:RequestedRegion",
         "AI ガバナンス"
       ]
+    },
+    {
+      "id": "p372",
+      "field": "review",
+      "service": "CloudWatch RUM・Synthetics",
+      "date": "2026-11-29",
+      "title": "サーバーの指標は正常なのに利用者が「遅い」→ CloudWatch RUM（本物の利用者のブラウザ）＋ CloudWatch Synthetics のカナリア（画面遷移を定期的に自動チェック）",
+      "power": "RUM は本物のお客さんの声、Synthetics は覆面調査員",
+      "summary": "ALB のレイテンシーや CPU、5xx は正常なのに、特定の地域の利用者から「表示が遅い」「反応しない」と言われる。原因はブラウザ側（読み込み・JavaScript のエラー・地域）にあるので、サーバー側の道具（X-Ray・ALB や CloudFront のログ）では見えない。本物の利用者のブラウザから計測するのが CloudWatch RUM、決まった操作をロボットのブラウザで定期的に再現して確認するのが CloudWatch Synthetics のカナリア。",
+      "body": [
+        "CloudWatch RUM（Real User Monitoring）：Web ページに JavaScript のスニペットを入れると、本物の利用者のブラウザから、ページの読み込み時間・Core Web Vitals・JavaScript のエラー・失敗した HTTP リクエストを、ブラウザ・デバイス・地域ごとに CloudWatch に送る。",
+        "CloudWatch Synthetics のカナリア：ヘッドレスブラウザで、決めた画面遷移（検索 → 詳細など）を数分おきに複数のリージョンから自動で実行。失敗したらアラーム。スクリーンショットと HAR ファイルが残るので、どこで失敗したかがわかる。リリース前後の確認や、利用者が気づく前の検知に使う。",
+        "X-Ray はサーバーの中の処理（サービス間の呼び出し）を追う道具。サーバーの指標が正常でブラウザ側が怪しいときには役に立たない。CloudFront や ALB のアクセスログも、サーバーが返すまでの時間しかわからず、ブラウザでの描画や JavaScript のエラーは見えない。",
+        "見分け方：「サーバー側は正常」「ブラウザで何が起きているか」→ RUM。「定期的に」「リリース前に」「主要な画面遷移を確認」→ Synthetics。「サービス間のどこが遅いか」「サービスマップ」→ X-Ray（2-42）。",
+        "2-65（新しい問題・3周目 A・D で✕／正解 A・B）：RUM（A）は取れたが、X-Ray（D）を選んだ。問題文の「サーバー側の指標は正常」で X-Ray は外せる。"
+      ],
+      "cards": [
+        "mg03"
+      ],
+      "tags": [
+        "CloudWatch RUM",
+        "CloudWatch Synthetics",
+        "カナリア",
+        "X-Ray",
+        "監視"
+      ]
     }
   ],
   "terms": [
