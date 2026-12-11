@@ -9447,6 +9447,36 @@
         "できないこと",
         "反射"
       ]
+    },
+    {
+      "id": "p375",
+      "field": "cost",
+      "service": "Systems Manager",
+      "date": "2026-12-11",
+      "title": "Systems Manager は「マンションの管理人室」。入る・動かす／保つ／自動で直す／しまう・調べる の4つに分けて覚える",
+      "power": "SSH なしで入るなら Session Manager、一斉にコマンドなら Run Command、パッチは Patch Manager、障害対応の自動化は Automation、設定値は Parameter Store",
+      "summary": "Systems Manager は、サーバー（部屋）をまとめて面倒見る管理人室。機能が多いので4つの仕事に分ける。土台は、各サーバーの SSM Agent（作業員）と IAM ロール（許可証）、全部の仕事の手順書である SSM ドキュメント。",
+      "body": [
+        "入る・動かす：Session Manager（SSH の鍵も22番ポートも踏み台も要らずにログイン。操作を記録できる、3-65）、Run Command（SSM ドキュメントを多数のサーバーで一斉に実行。API は SendCommand、3-14）。",
+        "保つ：Patch Manager（オンプレも含めてパッチを当てる、3-13）、State Manager（決めた状態を定期的に保つ。例：エージェントを常に入れておく）、メンテナンスウィンドウ（作業してよい時間帯を決める）。",
+        "自動で直す：Automation（ランブックで再起動・AMI 作成などの定型作業を自動で。Config の自動修復や EventBridge から呼ぶ）、OpsCenter（運用のトラブルを1か所にまとめる受付箱）。",
+        "しまう・調べる：Parameter Store（設定値や秘密を保存。組み込みのローテーションはないので、ローテーションなら Secrets Manager）、Inventory（各サーバーに入っているソフトの一覧を集める）。",
+        "土台：EC2 側に SSM Agent と IAM ロール（AmazonSSMManagedInstanceCore）。パブリック IP は要らない（VPC エンドポイントでもつながる）。オンプレのサーバーはハイブリッドアクティベーションで仲間に入れる。",
+        "まぎらわしいペア：Run Command はサーバーの「中」でコマンドを動かす、Automation は AWS の「外側」から操作の手順を進める（再起動・スナップショットなど）。Session Manager は操作を記録できる、EC2 Instance Connect は一時的な SSH 鍵を送るだけで記録しない。Parameter Store はローテーションなし、Secrets Manager はローテーションあり。"
+      ],
+      "cards": [
+        "xm40",
+        "xm41",
+        "xm10",
+        "xm03",
+        "xs05",
+        "xm37",
+        "xm31"
+      ],
+      "tags": [
+        "Systems Manager",
+        "地図"
+      ]
     }
   ],
   "terms": [
