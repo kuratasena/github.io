@@ -9406,6 +9406,45 @@
         "エンベロープ暗号化",
         "CloudHSM"
       ]
+    },
+    {
+      "id": "p374",
+      "field": "review",
+      "service": "できないこと集",
+      "date": "2026-12-11",
+      "title": "できないこと集：4周目でもこぼしたもの（SQS に CloudWatch Logs は届かない、DMS は Keyspaces に行けない）",
+      "power": "「その組み合わせ、本当にある？」を、選ぶ前に1回だけ疑う",
+      "summary": "4周目（12/1〜12/11）のまちがえ問題集と鍵と認証のドリルで、まだこぼしている「できない・付かない・送れない」を集めた。反射で選びやすい SQS・DMS・AWS Backup・Auto Scaling が多い。",
+      "body": [
+        "CloudWatch Logs のサブスクリプションフィルターは SQS に送れない。送れるのは Kinesis Data Streams・Firehose・Lambda（と OpenSearch）。別アカウントの送信先（Destination）の奥に置けるのは Kinesis Data Streams か Firehose だけ（2-37、4周目も2回 SQS を選んだ）。",
+        "DMS は Cassandra から移せず、Keyspaces にも入れられない。Cassandra → Keyspaces は Glue（2-24、2回連続で DMS）。",
+        "AWS Backup は、オンプレのファイルを選んで S3 に毎日送る道具ではない（保存先もバックアップボールト）。オンプレのファイルの一部を毎日 S3 へなら DataSync（2-58、4周目は AWS Backup を選んだ。前は Snowball）。",
+        "DHCP オプションセットは作った後に変えられない。新しく作って VPC に付け替える。プライベートホストゾーンは VPC に関連付けないと引けない（2-3、2回連続）。",
+        "Auto Scaling グループは EC2 専用。ElastiCache・RDS には付かない（マルチ AZ の設定で守る）（3-9、3回とも✕のあと4周目も✕）。",
+        "Global Accelerator は CloudFront・S3 の前に置けない。置けるのは ALB・NLB・EC2・EIP（4-6）。",
+        "Direct Connect ゲートウェイは VPC 同士・リージョン間の中継をしない。リージョン間の VPC 同士は TGW ピアリング（4-40）。",
+        "Site-to-Site VPN で入った通信はピアリングを通り抜けられない（エッジ間ルーティング不可）。Client VPN は VPC の中の住所に変えてくれるので、ピアリング先に行ける（4-23）。",
+        "VPC ピアリングに「推移的ピアリング」という機能はない（2-39 の D）。",
+        "Aurora PostgreSQL にマルチマスターはない。Aurora ではない RDS の別リージョンのレプリカには書き込み転送もない（1-63）。",
+        "Bedrock の推論（モデルを呼ぶ）は bedrock-runtime のエンドポイント。bedrock は管理用。IAM に頼らずネットワーク側で絞るのはエンドポイントポリシー（1-15）。",
+        "Network Firewall には自社の検査ツールは入れられない。自社やサードパーティの検査ツールを挟むなら GWLB（4-45）。",
+        "ALB のログイン機能は SAML を話せない（authenticate-cognito と authenticate-oidc だけ）（2-70、ドリルで✕）。",
+        "DynamoDB の属性ごとに絞るのはポリシーの条件キー（dynamodb:Attributes）。権限境界は天井で、許可は与えない（5-34、ドリルで✕）。",
+        "CloudFront にセキュリティグループは付かない。ALB を CloudFront からだけにするなら、SG で CloudFront のマネージドプレフィックスリストを許可（2-31）。",
+        "SQS のメッセージは最長14日で消える。人の承認待ちを持つ場所ではない（Step Functions のタスクトークン）（1-16）。",
+        "補足：CloudWatch Logs には2024年からアカウント単位のサブスクリプションフィルターもあり、1つのフィルターで全部のロググループを送れる。2-37 の D がダメなのは、送り先が SQS だから。",
+        "4周目で倒した「できない」：IGW に EIP は付かない（3-47）、Transfer Family のパブリック型に EIP と SG は付かない（1-64）、ENI は AMI に入らない（2-13）、AWS 管理キーは別アカウントに貸せない（4-55、ドリル）、EC2 に ACM は入らない（3-49）。"
+      ],
+      "cards": [
+        "xt31",
+        "xc32",
+        "xn09"
+      ],
+      "tags": [
+        "4周目の弱点",
+        "できないこと",
+        "反射"
+      ]
     }
   ],
   "terms": [
