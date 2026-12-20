@@ -2034,7 +2034,8 @@
         "Systems Manager Parameter Store の SecureString も暗号化して保管できますが、自動ローテーションの機能はありません。「Parameter Store の RotationSchedule」というリソースは存在しません。",
         "EventBridge で Lambda を定期的に起動してローテーションする方法も動きますが、Secrets Manager の標準機能があるのに自作するので、運用の手間が増えます。",
         "CloudFormation で書くときの部品（3-26、2周目・3周目○）：AWS::SecretsManager::Secret（GenerateSecretString でランダムなパスワードを作る）＋ AWS::SecretsManager::RotationSchedule（ローテーションの間隔と Lambda を指定）。EventBridge で Lambda を定期実行するのは、組み込みのスケジュールがあるのに手作りする選択肢なので✕。「Parameter Store の RotationSchedule」は存在しない。",
-        "「自動ローテーションなのに Lambda？」：Secrets Manager が受け持つのは「いつ変えるか」（スケジュール）で、実際に変える作業（新しいパスワードを作る → DB 側を書き換える → 試しにログイン → 切り替える）は Lambda がする。RDS 用の Lambda は AWS が用意してくれる（CloudFormation なら HostedRotationLambda で自動作成）。A と C はどちらも Lambda を作るので、違いは「きっかけ」だけ。"
+        "「自動ローテーションなのに Lambda？」：Secrets Manager が受け持つのは「いつ変えるか」（スケジュール）で、実際に変える作業（新しいパスワードを作る → DB 側を書き換える → 試しにログイン → 切り替える）は Lambda がする。RDS 用の Lambda は AWS が用意してくれる（CloudFormation なら HostedRotationLambda で自動作成）。A と C はどちらも Lambda を作るので、違いは「きっかけ」だけ。",
+        "5-59（4周目で再解説・3周目は C で✕）：EC2 の SSH キーペアを自動ローテーション → Secrets Manager に秘密鍵を保存、ローテーションで Lambda を呼んで新しいキーペアを作り、EC2 の公開鍵を差し替えて秘密鍵を更新。Secrets Manager は Lambda を使えばパスワード以外（SSH キー・API キー）も回せて、今すぐのローテーションもできる。C の罠：KMS は「データを暗号化する鍵」の金庫で、鍵は外に持ち出せない。SSH のキーペアは入れられない。KMS の自動ローテーションは KMS 自身の鍵の話。「金庫番（KMS）」と「合鍵の保管・交換係（Secrets Manager）」を分ける。"
       ],
       "cards": [
         "sc17",
