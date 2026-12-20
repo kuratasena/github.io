@@ -9500,6 +9500,27 @@
         "Systems Manager",
         "地図"
       ]
+    },
+    {
+      "id": "p376",
+      "field": "analytics",
+      "service": "Kinesis",
+      "date": "2026-12-20",
+      "title": "Kinesis Data Streams で読み手が多くて ReadProvisionedThroughputExceeded → シャードを増やす＋拡張ファンアウト＋再試行（指数バックオフ）",
+      "power": "窓口を増やす（シャード）、専用テレビを配る（拡張ファンアウト）、混んでたら少し待ってやり直す（指数バックオフ）",
+      "summary": "ReadProvisionedThroughputExceeded は読み取りの上限超え（1シャードあたり毎秒 2MB・GetRecords 5回を、読み手全員で分け合う）。シャードを増やせば全体の容量が増え、拡張ファンアウトなら読み手ごとに 1シャード毎秒 2MB の専用の枠がもらえる。読み手側は再試行を指数バックオフで。KPL は書き込み側の道具、動的パーティショニングは Data Firehose の機能。",
+      "body": [
+        "エラーの名前で書き込みと読み取りを分ける：ReadProvisionedThroughputExceeded＝読み取りの上限超え（読み手側の問題）。書き込みの上限超えは ProvisionedThroughputExceededException（PutRecord 側）。",
+        "ふつうの読み手（共有スループット）は、1シャードあたり毎秒 2MB・GetRecords 5回を、全部の読み手で分け合う。読み手が増えるほど1人あたりが細くなる。",
+        "拡張ファンアウト（Enhanced Fan-Out）：読み手ごとに 1シャード毎秒 2MB の専用の枠。データは押し出し（SubscribeToShard）で届くので遅延も小さい。読み手が多いときの定番。",
+        "5-69（4周目で再解説・2周目 A・B・F、3周目 C・E・F で✕）：正解は A（シャードを増やす）・C（拡張ファンアウト）・E（再試行と指数バックオフ）。✕：B の KPL（Kinesis Producer Library）は書き込み側の道具で、読み取りの問題とは関係ない。D はシャードを減らすので悪化。F の動的パーティショニングは Data Firehose の機能（S3 にキーごとのフォルダーで振り分ける）で、Data Streams にはない。F を2回続けて選んでいる。",
+        "見分け方：KPL＝Producer＝書く側、KCL＝Client＝読む側。「Firehose の機能」を Data Streams の選択肢に混ぜてくるワナに注意。"
+      ],
+      "cards": [],
+      "tags": [
+        "kinesis",
+        "throttling"
+      ]
     }
   ],
   "terms": [
