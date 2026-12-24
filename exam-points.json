@@ -5972,7 +5972,8 @@
         "Active Directory は SAML（AD FS など）で外とつながります。そこで、Cognito ユーザープールに AD を SAML の IdP として登録し、ALB は Cognito を相手にします。",
         "IAM の SAML プロバイダーや IAM ロールは「AWS の操作の権限」を渡すもので、ALB の後ろのアプリにログインさせる仕組みではありません。",
         "IAM Identity Center は AWS アカウントや対応アプリへの SSO 用で、ALB の authenticate-cognito とは組み合わせません。",
-        "2-70（1周目✕ → 2周目 D で✕ → 3周目も D で✕ 3回とも✕・2回連続同じ／正解 B）：IAM Identity Center ＋ SAML ＋ IAM ロール ＋ authenticate-cognito（D）を2回続けて選んでいる。ALB の認証は2種類だけ：authenticate-cognito（Cognito ユーザープール）と authenticate-oidc（OIDC 対応の IdP）。ALB は SAML を直接話せない。AD は SAML なので、間に Cognito ユーザープールを挟んで SAML を受けてもらい、ALB とは Cognito がやりとりする。D は Identity Center（AWS アカウントや業務アプリへの SSO 用）と IAM ロール（AWS の API の権限）を持ち出していて、ALB の後ろのアプリのログインには関係ない。しかも Cognito ユーザープールを作っていないのに authenticate-cognito を指定している。✕：AD に OIDC のアプリクライアント（AWS Managed Microsoft AD は OIDC を話さない）、IAM の SAML IdP ＋ authenticate-oidc（IAM ロールは ALB のログインに使えない）。"
+        "2-70（1周目✕ → 2周目 D で✕ → 3周目も D で✕ 3回とも✕・2回連続同じ／正解 B）：IAM Identity Center ＋ SAML ＋ IAM ロール ＋ authenticate-cognito（D）を2回続けて選んでいる。ALB の認証は2種類だけ：authenticate-cognito（Cognito ユーザープール）と authenticate-oidc（OIDC 対応の IdP）。ALB は SAML を直接話せない。AD は SAML なので、間に Cognito ユーザープールを挟んで SAML を受けてもらい、ALB とは Cognito がやりとりする。D は Identity Center（AWS アカウントや業務アプリへの SSO 用）と IAM ロール（AWS の API の権限）を持ち出していて、ALB の後ろのアプリのログインには関係ない。しかも Cognito ユーザープールを作っていないのに authenticate-cognito を指定している。✕：AD に OIDC のアプリクライアント（AWS Managed Microsoft AD は OIDC を話さない）、IAM の SAML IdP ＋ authenticate-oidc（IAM ロールは ALB のログインに使えない）。",
+        "2-70（12/24 に図で再解説）：登場人物は4人。社員 → ALB（受付）→ Cognito（通訳）→ AD（名簿）。選択肢は「受付の設定」と「通訳がいるか」の2点で見る。A・C は authenticate-oidc だが OIDC を話す相手がいない。D は authenticate-cognito なのに Cognito ユーザープールを作っていない。B だけ両方そろう。IAM ロールは AWS の操作の権限で、アプリの画面へのログインとは別。"
       ],
       "cards": [
         "xs35",
