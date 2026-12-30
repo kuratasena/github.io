@@ -4496,7 +4496,8 @@
         "「近いうちに届けば OK」「設定だけで S3 や Redshift に保存したい」なら Firehose、「すぐ処理したい」「自分で処理を書きたい」なら Data Streams、と使い分けます。",
         "IoT のデータの入口は IoT Core、検索と可視化は OpenSearch Service ＋ OpenSearch Dashboards が定番の組み合わせです。Neptune（つながりを扱うグラフ DB）や DocumentDB は、センサーデータの即時の可視化には合いません。",
         "逆パターン 4-38（1周目・2周目・3周目とも✕。3周目は B（Kinesis Data Streams＋Lambda）と D を選んだ）：JSON のログを「ほぼリアルタイム」に監視・分析・可視化、しかも「運用オーバーヘッドを抑える」→ Data Firehose（組み込みの Lambda で変換）→ OpenSearch Service ＋ Dashboards。Firehose はバッファを0秒から設定できるので数秒以内の配信ができ、シャードの管理も要らない。Kinesis Data Streams＋Lambda はシャードの数を決めて管理するうえ、OpenSearch へ書き込む処理も Lambda に自分で書くことになる。見分け方：「ミリ秒」「即時」→ Kinesis Data Streams、「ほぼリアルタイム」「運用を抑える」「届け先が S3・Redshift・OpenSearch」→ Firehose。Aurora＋QuickSight、Neptune（グラフ DB）＋QuickSight はログの監視に向かない。",
-        "4-38 の4周目の練習（12/5）：B・C で✕（運ぶ道具も、貯めて見せる道具も外した）。2つの役目「運ぶ＝Firehose（A）」「貯めて見せる＝OpenSearch＋ダッシュボード（D）」を1つずつ。B の KDS は届け先に自動で届けないので、OpenSearch に書く処理を自分で作る必要がある。C の Aurora＋QuickSight は、表のデータと経営向けレポートの道具で、流れてくるログの監視には向かない（しかも Firehose は Aurora に届けられない）。"
+        "4-38 の4周目の練習（12/5）：B・C で✕（運ぶ道具も、貯めて見せる道具も外した）。2つの役目「運ぶ＝Firehose（A）」「貯めて見せる＝OpenSearch＋ダッシュボード（D）」を1つずつ。B の KDS は届け先に自動で届けないので、OpenSearch に書く処理を自分で作る必要がある。C の Aurora＋QuickSight は、表のデータと経営向けレポートの道具で、流れてくるログの監視には向かない（しかも Firehose は Aurora に届けられない）。",
+        "4-38（12/30 に再解説）：B は機能的にはできるが、届ける処理（OpenSearch への書き込み・失敗時のやり直し）を Lambda に自分で書いて面倒を見る。A の Firehose は届け先を選ぶだけで、届けるのも失敗時のやり直しも任せられる。補足：KDS にはシャード数を自動で合わせるオンデマンドモードもあるので、「シャード管理」より「届ける処理が自作かどうか」で比べるほうが確実。"
       ],
       "cards": [
         "xa05",
