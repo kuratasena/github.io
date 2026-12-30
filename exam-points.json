@@ -4838,7 +4838,8 @@
         "OU ごとに違うルールが必要なら、OU ごとにカスタムの SCP（予防）を付けます。",
         "4-42（1周目・2周目・3周目とも✕。2周目は C・D・F、3周目は B・C・F）：マルチアカウントの移行で「アカウントとアプリへのアクセスを一元管理・MFA・グループにロール」「プライベートネットワークでアカウント間をつなぐ」→ ① Control Tower でランディングゾーン（Organizations のアカウントをまとめる土台）② 共有ネットワークアカウントに TGW を作り RAM で共有（つなぐ範囲は TGW のルートテーブルで分ける）③ IAM Identity Center の権限セット（MFA 付き）。毎回 F（IAM ユーザー＋Cognito）を選んでいる：Cognito はアプリの利用者（お客さん）向けのログインで、社員が AWS アカウントに入るためのものではない。Security Hub（B）はセキュリティの指摘をまとめるだけで、アクセスの管理も MFA の強制もしない。CloudTrail は記録するだけで MFA を強制しない。Control Tower はルーティングを管理しない（E）。",
         "2-33（1周目✕ → 2周目○ → 3周目 A で✕／正解 D）：A と D はほぼ同じ（Control Tower ＋ Identity Center で AD FS 連携 ＋ Config）。違いは D にある「Security Hub でコンプライアンスを一元監視」と「OU 単位でカスタム SCP」。プロジェクトごとに違う国際基準や規制がある → Security Hub のセキュリティ標準（CIS・PCI DSS・NIST など）でまとめて採点し、OU ごとに SCP で個別のルールを付ける。似た選択肢は「足りない部品」がある方を落とす。✕：Organizations ＋ OU ＋ SCP を手作り（Control Tower より手間が多い）、アカウントごとに個別に AD FS 連携（最も手間が多い）。",
-        "4-42 の4周目の練習（12/5）：C・D・F で✕（A を落として F）。F の Cognito はアプリのお客さん向けのログインで、社員が複数の AWS アカウントに入るのは Identity Center。マルチアカウントの土台（Organizations にアカウントをまとめる）は Control Tower のランディングゾーン。3つの役目「土台（A）・つなぐ線（C）・ログイン（D）」を1つずつ選ぶ。"
+        "4-42 の4周目の練習（12/5）：C・D・F で✕（A を落として F）。F の Cognito はアプリのお客さん向けのログインで、社員が複数の AWS アカウントに入るのは Identity Center。マルチアカウントの土台（Organizations にアカウントをまとめる）は Control Tower のランディングゾーン。3つの役目「土台（A）・つなぐ線（C）・ログイン（D）」を1つずつ選ぶ。",
+        "4-42（12/30 に再解説）：問題文の要望を3つに分けて担当を当てる。アカウントを作ってまとめる＝Control Tower（A）、アカウント間をプライベートにつなぐ＝TGW（C）、社員のログイン・MFA・グループごとのロール＝Identity Center（D）。D と F は両方ログイン係なので、どちらか1つだけ。社員が AWS に入る＝Identity Center、アプリのお客さんが入る＝Cognito。"
       ],
       "cards": [
         "xm13",
